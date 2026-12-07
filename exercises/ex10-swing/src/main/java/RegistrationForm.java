@@ -32,13 +32,30 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    // 1. Main panel stacks rows vertically (Y_AXIS)
+    JPanel panel = new JPanel();
+    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+    // 2. Row 1: First name label + text field
+    JPanel firstNameRow = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    firstNameRow.add(new JLabel("First name:"));
+    firstNameRow.add(new JTextField(12));
+
+    // 3. Row 2: Last name label + text field
+    JPanel lastNameRow = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    lastNameRow.add(new JLabel("Last name:"));
+    lastNameRow.add(new JTextField(12));
+
+    // 4. Row 3: Buttons centered (FlowLayout defaults to FlowLayout.CENTER)
+    JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    buttonRow.add(new JButton("Submit"));
+    buttonRow.add(new JButton("Cancel"));
+
+    // 5. Add all rows to the main panel
+    panel.add(firstNameRow);
+    panel.add(lastNameRow);
+    panel.add(buttonRow);
+
     return panel;
   }
 
