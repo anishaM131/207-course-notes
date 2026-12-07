@@ -60,24 +60,22 @@ public class OrderSummary {
     //      the code that first uses them. Slide each one down to its first use.
     double subtotal = 0.0;
     int premiumCount = 0;
-    double discount = 0.0;
 
     // TODO (Split Loop, 13.5): this single loop does two unrelated jobs —
     //      accumulating the subtotal and counting premium items. Split it into
     //      two loops, then consider Extract Method (13.2) on each one.
-    for (int i = 0; i < itemPrices.length; i++) {
-      subtotal += itemPrices[i];
-      if (itemPrices[i] >= 100.0) {
-        premiumCount++;
-      }
-    }
+    Result result = getResult(itemPrices, subtotal, premiumCount);
 
+    double discount = 0.0;
     // TODO: replace the magic numbers below with named constants.
-    if (subtotal > 200.0) {
-      discount = subtotal * 0.10;
+    double ITEM = 200.0;
+    double PER = 0.10;
+    double TAX = 0.13;
+    if (result.subtotal > ITEM) {
+      discount = result.subtotal * PER;
     }
-    double taxable = subtotal - discount;
-    double tax = taxable * 0.13;
+    double taxable = result.subtotal - discount;
+    double tax = taxable * TAX;
     double total = taxable + tax;
 
     // TODO (Extract Method, 13.2): everything from here down is one job —
@@ -90,11 +88,32 @@ public class OrderSummary {
       report.append(String.format(Locale.US, "%s: $%.2f\n", itemNames[i], itemPrices[i]));
     }
     report.append(String.format(Locale.US, "Items: %d\n", itemNames.length));
-    report.append(String.format(Locale.US, "Premium items: %d\n", premiumCount));
-    report.append(String.format(Locale.US, "Subtotal: $%.2f\n", subtotal));
+    report.append(String.format(Locale.US, "Premium items: %d\n", result.premiumCount));
+    report.append(String.format(Locale.US, "Subtotal: $%.2f\n", result.subtotal));
     report.append(String.format(Locale.US, "Discount: $%.2f\n", discount));
     report.append(String.format(Locale.US, "Tax: $%.2f\n", tax));
     report.append(String.format(Locale.US, "Total: $%.2f", total));
     return report.toString();
+  }
+
+  private static Result getResult(double[] itemPrices, double subtotal, int premiumCount) {
+    for (int i = 0; i < itemPrices.length; i++) {
+      subtotal += itemPrices[i];
+      if (itemPrices[i] >= 100.0) {
+        premiumCount++;
+      }
+    }
+    Result result = new Result(subtotal, premiumCount);
+    return result;
+  }
+
+  private static class Result {
+    public final double subtotal;
+    public final int premiumCount;
+
+    public Result(double subtotal, int premiumCount) {
+      this.subtotal = subtotal;
+      this.premiumCount = premiumCount;
+    }
   }
 }
