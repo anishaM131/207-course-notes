@@ -29,10 +29,10 @@ abstract class Item {
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
-class Book extends Item implements Borrowable {
+class Book  {
 }
 
-class DVD extends Item implements Borrowable {
+class DVD  {
 }
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
@@ -40,8 +40,6 @@ class DVD extends Item implements Borrowable {
 '       only some items realize?
 
 interface Borrowable extends Item {
-}
-interface Reference_Only extends Item {
 }
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
@@ -64,5 +62,7 @@ class Hold {
 }
 
 ' TODO: add the arrows between all of your types.
+Borrowable <|.. Book
+Borrowable <|.. DVD
 
 @enduml
