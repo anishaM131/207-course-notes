@@ -29,16 +29,39 @@ abstract class Item {
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+class Book extends Item implements Borrowable {
+}
+
+class DVD extends Item implements Borrowable {
+}
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
 
+interface Borrowable extends Item {
+}
+interface Reference_Only extends Item {
+}
+
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+class Member extends User {
+
+}
+
+' Librarian should be able to use items?
+class Librarian extends User {
+}
+
+abstract class User {
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold {
+ -item : Borrowable
+}
 
 ' TODO: add the arrows between all of your types.
 
